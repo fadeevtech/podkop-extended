@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+umask 077
+d=/tmp/podkop-xhttp
+mkdir -p "$d"
+cd "$d"
+trap 'rm -f "new.$$.json"' EXIT
+ucode /etc/podkop-xhttp/convert.uc >"new.$$.json"
+if [ ! -s "new.$$.json" ]; then
+    /etc/init.d/podkop-xhttp stop >/dev/null 2>&1 || true
+    rm -f config.json
+    exit 0
+fi
+/etc/podkop-xhttp/run-xray run -test -c "$d/new.$$.json" >check.log 2>&1
+mv "new.$$.json" config.json
+/etc/init.d/podkop-xhttp restart >/dev/null 2>&1

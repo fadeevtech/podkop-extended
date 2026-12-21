@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ -x /usr/libexec/podkop-xray ]; then
+    cd /usr/libexec
+    exec /usr/libexec/podkop-xray "$@"
+fi
+exec /usr/bin/xray "$@"

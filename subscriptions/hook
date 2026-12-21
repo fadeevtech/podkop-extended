@@ -1,0 +1,27 @@
+    # podkop-xhttp: prepare a single Xray process with one route per pqv link.
+    case "$section" in
+    main|main-[0-9]*)
+        local mode index
+        mode="$(uci -q get podkop.main.proxy_config_type)"
+        if [ "$mode" = subscription ]; then mode=selector; fi
+        index=1
+        if [ "$section" = main ] || [ "$mode" = selector ]; then
+            if [ "$section" != main ]; then index="${section#main-}"; fi
+            case "$index" in ''|*[!0-9]*) exit 1 ;; esac
+            if [ "$index" = 1 ]; then
+                /etc/podkop-xhttp/prepare || { log "XHTTP configuration rejected" "fatal"; exit 1; }
+            fi
+            case "${url%%#*}" in
+                vless://*'&pqv='*|vless://*'?pqv='*)
+                    [ "$index" -le 64 ] && [ -s /tmp/podkop-xhttp/config.json ] || exit 1
+                    url="socks5://127.0.0.1:$((11080+index))"
+                    udp_over_tcp=0
+                    ;;
+                vless://*|ss://*|trojan://*)
+                    if [ "$mode" = selector ]; then
+                        _add_decoded_proxy_outbound "$config" "$section" "$url"
+                        return
+                    fi ;;
+            esac
+        fi ;;
+    esac
