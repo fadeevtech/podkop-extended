@@ -21,7 +21,7 @@ $header = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'header.sh')).Replace(
 $payload = [Convert]::ToBase64String([IO.File]::ReadAllBytes($archive), 'InsertLineBreaks').Replace("`r`n", "`n")
 $output = Join-Path $root 'podkop-openwrt-install.sh'
 [IO.File]::WriteAllText($output, "$header`n$payload`n", $utf8)
-(Get-FileHash $output -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content -Encoding ascii "$output.sha256"
+[IO.File]::WriteAllText("$output.sha256", (Get-FileHash $output -Algorithm SHA256).Hash.ToLowerInvariant() + "`n", $utf8)
 foreach ($file in Get-ChildItem -LiteralPath $sub -File) { Remove-Item -LiteralPath $file.FullName }
 Remove-Item -LiteralPath $sub
 foreach ($file in Get-ChildItem -LiteralPath $stage -File) { Remove-Item -LiteralPath $file.FullName }

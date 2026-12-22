@@ -3,6 +3,9 @@ set -eu
 umask 077
 bundle=$(mktemp -d /tmp/podkop-install.XXXXXX)
 trap 'find "$bundle" -type f -exec rm -f {} \;; rmdir "$bundle/subscriptions" "$bundle" 2>/dev/null || true' EXIT
+if command -v base64 >/dev/null; then
+    sed '1,/^__PODKOP_ARCHIVE__$/d' "$0" | base64 -d >"$bundle/archive.tar.gz"
+else
 sed '1,/^__PODKOP_ARCHIVE__$/d' "$0" | LC_ALL=C awk '
     BEGIN { alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/" }
     {
@@ -23,7 +26,9 @@ sed '1,/^__PODKOP_ARCHIVE__$/d' "$0" | LC_ALL=C awk '
         }
     }
 ' >"$bundle/archive.tar.gz"
+fi
 tar -xzf "$bundle/archive.tar.gz" -C "$bundle"
+rm -f "$bundle/archive.tar.gz"
 sh "$bundle/install-router.sh" "$@"
 exit
 __PODKOP_ARCHIVE__

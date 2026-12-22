@@ -1,0 +1,15 @@
+PASS preserved UCI system
+PASS preserved UCI network
+PASS preserved UCI dhcp
+PASS preserved UCI firewall
+PASS preserved UCI dropbear
+PASS preserved UCI uhttpd
+PASS new engine default dns_fallback
+PASS new engine default urltest_download_check
+PASS new engine default urltest_download_url
+PASS new engine default liveness
+PASS all existing sing-box options
+PASS all Podkop settings (apart from runtime shutdown_correctly)
+PASS existing cron entries
+PASS extension scheduler installed
+PASS custom domain file

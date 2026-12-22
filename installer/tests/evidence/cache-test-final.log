@@ -1,0 +1,10 @@
+/tmp/migration-cache-test.oDDhnF/stage/trusted: OK
+PASS trusted cache reused without duplicate data
+/tmp/migration-cache-test.oDDhnF/stage/writable: OK
+PASS writable cache copied privately
+/tmp/migration-cache-test.oDDhnF/stage/symbolic: OK
+PASS symbolic cache copied privately
+/tmp/migration-cache-test.oDDhnF/stage/bad: FAILED
+sha256sum: WARNING: 1 of 1 computed checksums did NOT match
+Не совпала SHA-256 для bad
+PASS corrupt cache rejected

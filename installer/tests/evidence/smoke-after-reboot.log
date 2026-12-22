@@ -1,0 +1,16 @@
+sing-box version 1.14.10-pdk-r34
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+true
+true
+true
+true
+true
+PASS HTTPS 204 through migrated main mixed proxy
+PASS installed version, procd, autostart, nftables, both outbounds and RPC
+Filesystem           1024-blocks    Used Available Capacity Mounted on
+/dev/root               125268     94564     28084  77% /
+tmpfs                   119172       252    118920   0% /tmp
+              total        used        free      shared  buff/cache   available
+Mem:         238344       34872      125760         252       77712      156156
+Swap:             0           0           0
+Filename				Type		Size		Used		Priority

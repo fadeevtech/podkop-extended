@@ -1,0 +1,32 @@
+{
+  "First": {
+    "epoch": "1797961541",
+    "disk_free_kib": "44052",
+    "tmp_free_kib": "94508",
+    "mem_available_kib": "126248"
+  },
+  "Last": {
+    "epoch": "1797962309",
+    "disk_free_kib": "28756",
+    "tmp_free_kib": "94228",
+    "mem_available_kib": "128376"
+  },
+  "Samples": 263,
+  "Minima": {
+    "tmp_free_kib": {
+      "KiB": 47812.0,
+      "Epoch": "1797961692",
+      "MiB": 46.69
+    },
+    "disk_free_kib": {
+      "KiB": 28728.0,
+      "Epoch": "1797962003",
+      "MiB": 28.05
+    },
+    "mem_available_kib": {
+      "KiB": 76588.0,
+      "Epoch": "1797961674",
+      "MiB": 74.79
+    }
+  }
+}
